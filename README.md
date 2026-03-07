@@ -36,13 +36,13 @@ In `linearRegression.py`:
 ## Files
 
 ```
-data/
-  data.csv              - mileage/price dataset
-  thetas.json           - saved model (generated after training)
-src/
-  linearRegression.py   - training loop
-  estimatePrice.py      - prediction
-  algoPrecision.py      - R² score
-  myplots.py            - cost curve + regression plots
-  utils.py              - helpers
+├── data/
+│   ├── data.csv              - mileage/price dataset
+│   └── thetas.json           - saved model (generated after training)
+└── src/
+    ├── linearRegression.py   - training loop
+    ├── estimatePrice.py      - prediction
+    ├── algoPrecision.py      - R² score
+    ├── myplots.py            - cost curve + regression plots
+    └── utils.py              - helpers
 ```
