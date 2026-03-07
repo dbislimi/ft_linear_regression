@@ -1,57 +1,48 @@
 # ft_linear_regression
 
-Predicts car prices from mileage using gradient descent — written in Python from scratch, without sklearn or any ML library. The point isn't the prediction, it's understanding what a training loop actually does.
+Predicts car prices from mileage using gradient descent. Written in Python without sklearn or any ML library.
 
-## Quick Start
+## Usage
 
 ```bash
 pip install numpy matplotlib pandas
-python src/linearRegression.py   # train the model
+python src/linearRegression.py   # train
 python src/estimatePrice.py      # predict a price
-python src/algoPrecision.py      # measure R²
+python src/algoPrecision.py      # check R² score
 ```
 
 ## How it works
 
-**Training**
-
-The data is normalized first (zero mean, unit variance) — not just for cleanliness, but because gradient descent converges much faster when features are on similar scales. Without normalization, a badly chosen learning rate either diverges or crawls.
-
-Then θ₀ and θ₁ are updated iteratively to minimize MSE:
+The dataset is normalized first (zero mean, unit variance) so gradient descent converges properly. Then theta0 and theta1 are updated iteratively to minimize MSE:
 
 ```
-θ₀ := θ₀ - α · (1/m) Σ (hθ(xᵢ) - yᵢ)
-θ₁ := θ₁ - α · (1/m) Σ (hθ(xᵢ) - yᵢ) · xᵢ
+theta0 := theta0 - alpha * (1/m) * sum(h(xi) - yi)
+theta1 := theta1 - alpha * (1/m) * sum((h(xi) - yi) * xi)
 ```
 
-After 1000 iterations with `alpha = 0.1`, the learned coefficients are saved to `data/thetas.json`.
+After training (1000 iterations, learning rate 0.1), the coefficients are denormalized back to the original scale and saved to `data/thetas.json`.
 
-**Prediction**
+For prediction, `estimatePrice.py` loads the thetas and applies them directly to the input mileage.
 
-Loads θ₀ and θ₁ from the saved file, denormalizes them back to the original scale, and returns the estimated price for a given mileage.
+`algoPrecision.py` computes R² to evaluate how well the model fits.
 
-**Precision**
-
-`algoPrecision.py` computes R² — the proportion of variance in prices that the model explains. A value close to 1 means the line fits well; close to 0 means it doesn't.
-
-## Project structure
-
-```
-├── data/
-│   ├── data.csv          # mileage, price dataset
-│   └── thetas.json       # learned coefficients (generated after training)
-├── plots/        # (generated after training)
-└── src/
-    ├── linearRegression.py   # training + gradient descent
-    ├── estimatePrice.py      # prediction interface
-    ├── algoPrecision.py      # R² computation
-    ├── myplots.py            # cost curve + regression visualization
-    └── utils.py              # shared helpers
-```
-
-## Configuration
+## Config
 
 In `linearRegression.py`:
 
-- `iterations = 1000` — number of gradient descent steps
-- `alpha = 0.1` — learning rate
+- `iterations = 1000`
+- `alpha = 0.1`
+
+## Files
+
+```
+data/
+  data.csv              - mileage/price dataset
+  thetas.json           - saved model (generated after training)
+src/
+  linearRegression.py   - training loop
+  estimatePrice.py      - prediction
+  algoPrecision.py      - R² score
+  myplots.py            - cost curve + regression plots
+  utils.py              - helpers
+```
